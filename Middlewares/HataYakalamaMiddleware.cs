@@ -4,7 +4,8 @@ using TasinmazYonetimi.Interfaces;
 
 namespace TasinmazYonetimi.Middlewares
 {
-    // Yakalanmamış hataları loglar ve 500 döner
+    // Backend içerisinde beklenmeyen bir hata oluşursa bu hatayı yakalar,
+    // veritabanına log (kayıt) olarak yazmaya çalışır ve frontend'e HTTP 500 hatası döndürür.
     public class HataYakalamaMiddleware
     {
         private readonly RequestDelegate _next;
@@ -22,6 +23,8 @@ namespace TasinmazYonetimi.Middlewares
             HttpContext context,
             IServiceScopeFactory scopeFactory)
         {
+            //Kullanıcının gönderdiği istekle ilgili bilgileri ve
+            //kullanıcıya gönderilecek yanıtı içerisinde bulunduran bir nesnedir.
             try
             {
                 await _next(context);
@@ -33,6 +36,8 @@ namespace TasinmazYonetimi.Middlewares
                 try
                 {
                     // Bozulmuş olabilecek DbContext yerine yeni scope
+                    //Hata oluşan işlemde kullanılan DbContext nesnesinde sorun olabileceği için
+                    //aynı DbContext ile log kaydı yapmaya çalışırsak tekrar hata alabiliriz.
                     using var scope = scopeFactory.CreateScope();
                     var logService = scope.ServiceProvider
                         .GetRequiredService<ILogService>();

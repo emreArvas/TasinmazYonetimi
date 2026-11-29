@@ -32,14 +32,12 @@ namespace TasinmazYonetimi.Services
             _excelService = excelService;
         }
 
-        // İstek yapan kullanıcının IP adresini getir
         private string? GetKullaniciIp()
         {
             return _httpContextAccessor.HttpContext?
                 .Connection.RemoteIpAddress?.ToString();
         }
 
-        // 1. Kullanıcının bütün taşınmazlarını getir
         public async Task<List<TasinmazDto>> GetAllByKullaniciIdAsync(
             int kullaniciId)
         {
@@ -55,7 +53,6 @@ namespace TasinmazYonetimi.Services
             return _mapper.Map<List<TasinmazDto>>(tasinmazlar);
         }
 
-        // 2. ID'ye göre kullanıcıya ait taşınmazı getir
         public async Task<TasinmazDto?> GetByIdAsync(
             int id, int kullaniciId)
         {
@@ -74,7 +71,6 @@ namespace TasinmazYonetimi.Services
             return _mapper.Map<TasinmazDto>(tasinmaz);
         }
 
-        // 3. Yeni taşınmaz oluştur
         public async Task<TasinmazDto> CreateAsync(
             TasinmazCreateDto dto, int kullaniciId)
         {
@@ -96,7 +92,6 @@ namespace TasinmazYonetimi.Services
                     "Seçilen mahalle bulunamadı.");
             }
 
-            // Transaction başlat
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
@@ -104,7 +99,6 @@ namespace TasinmazYonetimi.Services
             var tasinmaz = _mapper.Map<Tasinmazlar>(dto);
             tasinmaz.KullaniciId = kullaniciId;
 
-            // Taşınmazı ekle
             _context.Set<Tasinmazlar>().Add(tasinmaz);
 
             await _context.SaveChangesAsync();
@@ -117,20 +111,17 @@ namespace TasinmazYonetimi.Services
                 $"ID: {tasinmaz.Id} olan taşınmaz eklendi.",
                 GetKullaniciIp());
 
-            // Taşınmaz ve log kayıtlarını kalıcı hâle getir
             await transaction.CommitAsync();
 
             return (await GetByIdAsync(
                 tasinmaz.Id, kullaniciId))!;
         }
 
-        // 4. Taşınmaz güncelle
         public async Task<bool> UpdateAsync(
             int id,
             TasinmazUpdateDto dto,
             int kullaniciId)
         {
-            // Kullanıcıya ait taşınmazı bul
             var tasinmaz = await _context.Set<Tasinmazlar>()
                 .FirstOrDefaultAsync(t =>
                     t.Id == id &&
@@ -149,7 +140,6 @@ namespace TasinmazYonetimi.Services
                 return false;
             }
 
-            // Mahalle mevcut mu?
             var mahalleVarMi = await _context.Set<Mahalleler>()
                 .AnyAsync(m => m.Id == dto.MahalleId);
 
@@ -167,16 +157,13 @@ namespace TasinmazYonetimi.Services
                     "Seçilen mahalle bulunamadı.");
             }
 
-            // Transaction başlat
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
-            // DTO'daki izin verilen alanları güncelle
             _mapper.Map(dto, tasinmaz);
 
             await _context.SaveChangesAsync();
 
-            // Başarılı güncelleme logu
             await _logService.AddLogAsync(
                 kullaniciId,
                 IslemTipleriSabit.Guncelleme,
@@ -184,23 +171,19 @@ namespace TasinmazYonetimi.Services
                 $"ID: {id} olan taşınmaz güncellendi.",
                 GetKullaniciIp());
 
-            // Güncelleme ve log kayıtlarını kalıcı hâle getir
             await transaction.CommitAsync();
 
             return true;
         }
 
-        // 5. Taşınmaz sil
         public async Task<bool> DeleteAsync(
             int id, int kullaniciId)
         {
-            // Kullanıcıya ait taşınmazı bul
             var tasinmaz = await _context.Set<Tasinmazlar>()
                 .FirstOrDefaultAsync(t =>
                     t.Id == id &&
                     t.KullaniciId == kullaniciId);
 
-            // Taşınmaz bulunamazsa başarısız log oluştur
             if (tasinmaz == null)
             {
                 await _logService.AddLogAsync(
@@ -213,16 +196,13 @@ namespace TasinmazYonetimi.Services
                 return false;
             }
 
-            // Transaction başlat
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
-            // Taşınmazı sil
             _context.Set<Tasinmazlar>().Remove(tasinmaz);
 
             await _context.SaveChangesAsync();
 
-            // Başarılı silme logu
             await _logService.AddLogAsync(
                 kullaniciId,
                 IslemTipleriSabit.Silme,
@@ -230,7 +210,6 @@ namespace TasinmazYonetimi.Services
                 $"ID: {id} olan taşınmaz silindi.",
                 GetKullaniciIp());
 
-            // Silme ve log kayıtlarını kalıcı hâle getir
             await transaction.CommitAsync();
 
             return true;
@@ -248,6 +227,7 @@ namespace TasinmazYonetimi.Services
                     t.KullaniciId == kullaniciId)
                 .ToListAsync();
 
+            //log kaydında strin kullanacağımız için benzersizIdleri de stringe ceviriyorum bi alt satırda
             var idMetni = string.Join(", ", benzersizIdler);
 
             // Bir tanesi bile bulunamazsa hiçbiri silinmez
@@ -281,7 +261,9 @@ namespace TasinmazYonetimi.Services
             return true;
         }
 
-        // Ortak filtre sorgusu (liste ve Excel aynı filtreyi kullanır)
+        // Bu kodun asıl amacı, giriş yapan kullanıcının taşınmazlarını,
+        // kullanıcının seçtiği filtrelere göre veritabanından sorgulamak
+        // için ortak bir sorgu oluşturmaktır.
         private IQueryable<Tasinmazlar> FiltreliSorgu(
             TasinmazFilterDto filter,
             int kullaniciId)
@@ -313,13 +295,14 @@ namespace TasinmazYonetimi.Services
                     t.MahalleId == filter.MahalleId.Value);
             }
 
-            // Ada filtresi
+            // Ada filtresi //bir string değerin boş olup olmadığını kontrol eder IsNullOrWhiteSpace
             if (!string.IsNullOrWhiteSpace(filter.Ada))
             {
                 var ada = filter.Ada.Trim();
-
+                //Trim() metodu, bir string değerin başındaki ve sonundaki boşlukları temizler.
                 query = query.Where(t =>
                     t.Ada.Contains(ada));
+                //Contains() tam eşleşme değil, kısmi eşleşme yapar.
             }
 
             // Parsel filtresi

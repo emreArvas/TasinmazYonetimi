@@ -19,7 +19,6 @@ namespace TasinmazYonetimi.Controllers
             _kullaniciService = kullaniciService;
         }
 
-        // Bütün kullanıcıları getir
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -29,7 +28,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(kullanicilar);
         }
 
-        // ID'ye göre kullanıcı getir
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -45,7 +43,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(kullanici);
         }
 
-        // Yeni kullanıcı oluştur
         [HttpPost]
         public async Task<IActionResult> Create(
             [FromBody] KullaniciCreateDto dto)
@@ -69,7 +66,6 @@ namespace TasinmazYonetimi.Controllers
             }
         }
 
-        // Kullanıcı güncelle
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(
             int id,
@@ -98,7 +94,6 @@ namespace TasinmazYonetimi.Controllers
             }
         }
 
-        // Kullanıcı sil
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -124,7 +119,6 @@ namespace TasinmazYonetimi.Controllers
             }
         }
 
-        // Kullanıcıları filtrele ve sayfala
         [HttpGet("filtrele")]
         public async Task<ActionResult<PagedResultDto<KullaniciDto>>> GetFiltered(
             [FromQuery] KullaniciFilterDto filter)
@@ -134,7 +128,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(sonuc);
         }
 
-        // Birden fazla kullanıcı sil
         [HttpDelete]
         public async Task<IActionResult> DeleteMany(
             [FromQuery] List<int> ids)
@@ -157,7 +150,6 @@ namespace TasinmazYonetimi.Controllers
             }
         }
 
-        // Rol listesi (Admin / Kullanici)
         [HttpGet("roller")]
         public async Task<IActionResult> GetRoller()
         {

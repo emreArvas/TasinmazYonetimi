@@ -18,7 +18,6 @@ namespace TasinmazYonetimi.Controllers
             _logService = logService;
         }
 
-        // Sistemdeki bütün log kayıtlarını getir
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -27,7 +26,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(loglar);
         }
 
-        // Belirli bir kullanıcının log kayıtlarını getir
         [HttpGet("kullanici/{kullaniciId:int}")]
         public async Task<IActionResult> GetByKullaniciId(
             int kullaniciId)
@@ -47,7 +45,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(loglar);
         }
 
-        // Logları filtrele ve sayfala
         [HttpGet("filtrele")]
         public async Task<ActionResult<PagedResultDto<LogDto>>> GetFiltered(
             [FromQuery] LogFilterDto filter)
@@ -57,7 +54,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(sonuc);
         }
 
-        // Filtreye uyan logları Excel olarak indir
         [HttpGet("excel")]
         public async Task<IActionResult> ExportExcel(
             [FromQuery] LogFilterDto filter)
@@ -70,7 +66,6 @@ namespace TasinmazYonetimi.Controllers
                 $"Loglar_{DateTime.Now:yyyyMMdd_HHmm}.xlsx");
         }
 
-        // Durum listesi (Başarılı / Başarısız)
         [HttpGet("durumlar")]
         public async Task<IActionResult> GetDurumlar()
         {
@@ -83,7 +78,6 @@ namespace TasinmazYonetimi.Controllers
             }));
         }
 
-        // İşlem tipi listesi (Yeni Kayıt, Güncelleme, Silme, ...)
         [HttpGet("islem-tipleri")]
         public async Task<IActionResult> GetIslemTipleri()
         {

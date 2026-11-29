@@ -33,8 +33,7 @@ namespace TasinmazYonetimi.Services
             _httpContextAccessor = httpContextAccessor;
         }
 
-        // Log yazar. İşlemi yapan: giriş yapan kullanıcı,
-        // giriş yoksa (register) parametredeki kullanıcı
+      
         private Task LogYazAsync(
             string islemTipi,
             string durum,
@@ -283,7 +282,8 @@ namespace TasinmazYonetimi.Services
 
             if (filter.RolId.HasValue)
                 query = query.Where(k => k.RolId == filter.RolId.Value);
-
+            
+            //filtreye uyan toplam kayıt sayısı
             var totalCount = await query.CountAsync();
 
             var pageNumber = Math.Max(1, filter.PageNumber);

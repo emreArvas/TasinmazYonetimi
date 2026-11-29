@@ -38,7 +38,6 @@ namespace TasinmazYonetimi.Services
                 .Include(k => k.Rol)
                 .FirstOrDefaultAsync(k => k.Email == dto.Email);
 
-            // Kullanıcı yok veya parola yanlış
             if (kullanici == null ||
                 _passwordHasher.VerifyHashedPassword(
                     kullanici, kullanici.ParolaHash, dto.Parola)

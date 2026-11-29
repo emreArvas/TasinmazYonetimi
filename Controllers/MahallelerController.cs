@@ -57,7 +57,6 @@ namespace TasinmazYonetimi.Controllers
             });
         }
 
-        // Seçilen ilçeye bağlı mahalleleri getir
         [HttpGet("ilceye-gore/{ilceId:int}")]
         public async Task<IActionResult> GetByIlceId(int ilceId)
         {

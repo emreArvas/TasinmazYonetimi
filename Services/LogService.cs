@@ -24,7 +24,6 @@ namespace TasinmazYonetimi.Services
             _excelService = excelService;
         }
 
-        // Bütün log kayıtlarını getir
         public async Task<List<LogDto>> GetAllAsync()
         {
             var loglar = await _context.Set<Loglar>()
@@ -97,7 +96,6 @@ namespace TasinmazYonetimi.Services
 
             if (filter.BitisTarihi.HasValue)
             {
-                // Bitiş gününü de dahil etmek için ertesi günün başına kadar
                 var bitis = DateTime.SpecifyKind(
                     filter.BitisTarihi.Value.Date.AddDays(1), DateTimeKind.Utc);
 
@@ -107,7 +105,6 @@ namespace TasinmazYonetimi.Services
             return query;
         }
 
-        // Logları filtrele ve sayfala (en yeni kayıt en üstte)
         public async Task<PagedResultDto<LogDto>> GetFilteredAsync(
             LogFilterDto filter)
         {

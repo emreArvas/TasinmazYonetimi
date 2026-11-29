@@ -1,6 +1,5 @@
 ﻿namespace TasinmazYonetimi.Interfaces
 {
-    // Liste verisini Excel (.xlsx) dosyasına dönüştürür
     public interface IExcelService
     {
         byte[] Olustur<T>(

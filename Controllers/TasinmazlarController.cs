@@ -30,7 +30,6 @@ namespace TasinmazYonetimi.Controllers
                 : null;
         }
 
-        // Kullanıcının bütün taşınmazlarını getir
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -46,7 +45,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(tasinmazlar);
         }
 
-        // ID'ye göre taşınmaz getir
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -67,7 +65,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(tasinmaz);
         }
 
-        // Yeni taşınmaz oluştur
         [HttpPost]
         public async Task<IActionResult> Create(
             [FromBody] TasinmazCreateDto dto)
@@ -93,7 +90,6 @@ namespace TasinmazYonetimi.Controllers
             }
         }
 
-        // Taşınmaz güncelle
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(
             int id, [FromBody] TasinmazUpdateDto dto)
@@ -122,7 +118,6 @@ namespace TasinmazYonetimi.Controllers
             }
         }
 
-        // Taşınmaz sil
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -144,7 +139,6 @@ namespace TasinmazYonetimi.Controllers
         }
 
 
-        // Birden fazla taşınmaz sil
         [HttpDelete]
         public async Task<IActionResult> DeleteMany(
             [FromQuery] List<int> ids)
@@ -153,7 +147,7 @@ namespace TasinmazYonetimi.Controllers
 
             if (kullaniciId == null)
                 return Unauthorized();
-
+            //count ile listenin içinde eleman var mı kontrolu yaptım
             if (ids == null || ids.Count == 0)
                 return BadRequest(new
                 {

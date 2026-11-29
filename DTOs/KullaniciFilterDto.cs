@@ -4,7 +4,6 @@ namespace TasinmazYonetimi.DTOs
 {
     public class KullaniciFilterDto
     {
-        // İçinde geçen metin (büyük/küçük harf duyarsız)
         public string? Ad { get; set; }
 
         public string? Soyad { get; set; }

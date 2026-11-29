@@ -30,7 +30,6 @@ namespace TasinmazYonetimi.Controllers
                 : null;
         }
 
-        // Giriş yapan kullanıcının profilini getir
         [HttpGet]
         public async Task<IActionResult> GetProfil()
         {
@@ -51,7 +50,6 @@ namespace TasinmazYonetimi.Controllers
             return Ok(kullanici);
         }
 
-        // Giriş yapan kullanıcının profilini güncelle
         [HttpPut]
         public async Task<IActionResult> UpdateProfil(
             [FromBody] ProfilUpdateDto dto)
