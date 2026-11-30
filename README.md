@@ -6,13 +6,7 @@ Bu repository yalnızca API katmanını içerir. Angular ile geliştirilen ön y
 
 **Ön yüz (Frontend):** https://github.com/emreArvas/TasinmazYonetimiFrontEnd
 
-## Proje Tanıtım Videosu
 
-Projenin gereksinimlerini, mimarisini ve çalışan halini anlattığım video:
-
-[![Taşınmaz Yönetim Sistemi proje tanıtımı](https://img.youtube.com/vi/Q6MwrUsY9ME/hqdefault.jpg)](https://youtu.be/Q6MwrUsY9ME)
-
-https://youtu.be/Q6MwrUsY9ME
 
 ## Özellikler
 
